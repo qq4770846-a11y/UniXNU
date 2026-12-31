@@ -376,7 +376,7 @@ def build_apple_auth_adi(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("target", choices=("ios27", "ios26", "host"))
+    parser.add_argument("target", choices=("ios27", "ios26", "macos27", "host"))
     parser.add_argument(
         "--pagesize",
         type=int,
@@ -418,10 +418,11 @@ def main() -> None:
     (out / "lib").mkdir(parents=True, exist_ok=True)
     (out / "daemons").mkdir(parents=True, exist_ok=True)
 
-    sdk_name = "macosx" if args.target == "host" else "iphoneos"
+    sdk_name = "macosx" if args.target in ("host", "macos27") else "iphoneos"
     triple = {
         "ios27": "arm64e-apple-ios27.0",
         "ios26": "arm64e-apple-ios26.0",
+        "macos27": "arm64e-apple-macos27.0",
         "host": "arm64-apple-macos",
     }[args.target]
     sdk = subprocess.check_output(["xcrun", "--sdk", sdk_name, "--show-sdk-path"], text=True).strip()
