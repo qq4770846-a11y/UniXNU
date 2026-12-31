@@ -612,7 +612,7 @@ def main():
             (out / 'bluetooth-service.json').write_bytes((bluetooth / 'report.json').read_bytes())
         apple_auth_report = None
         apple_auth = None
-        if request.get('apple_auth_compat', request.get('target') != 'macos27') and request.get('target') != 'macos27' and addon is not None:
+        if request.get('apple_auth_compat', True) and addon is not None:
             apple_auth = work / 'apple-auth-compat'
             script('apple-auth-compat/build.py', apple_auth, request['target'], '--pagesize', str(pagesize))
             apple_auth_report = json.loads((apple_auth / 'report.json').read_text())
